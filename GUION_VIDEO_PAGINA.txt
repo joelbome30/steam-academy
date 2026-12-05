@@ -1,0 +1,47 @@
+GUION PARA VIDEO: CÓMO ESTÁ HECHA LA PÁGINA DE STEAM ACADEMY
+Duración aproximada: 4 a 5 minutos
+
+[Mostrar la portada de la página]
+
+Hola. En este video voy a explicar cómo está hecha la página web de STEAM Academy y qué puede hacer una persona cuando la visita.
+
+La página es un sitio estático. Esto significa que está construida principalmente con HTML, CSS y JavaScript, y que el navegador puede mostrarla sin una base de datos ni un servidor de aplicación. Tampoco necesita un proceso de compilación para funcionar.
+
+[Desplazarse lentamente por la página]
+
+El archivo index.html contiene la estructura y el contenido. Allí están la portada, la información de los cursos, las secciones sobre la academia, las preguntas frecuentes, las opciones de contacto y el pie de página. Cada sección tiene un identificador que permite llegar a ella desde el menú de navegación.
+
+El archivo styles.css se encarga de la apariencia. Define los colores, las fuentes, los tamaños, los espacios y la distribución de los elementos. También incluye reglas para adaptar la página a teléfonos y pantallas pequeñas. Las imágenes y las fuentes están guardadas en la carpeta assets, de modo que se sirven junto con el sitio.
+
+[Mostrar el menú móvil o las pestañas de cursos]
+
+El archivo script.js añade las interacciones. Controla el menú en móviles, permite cambiar entre las fichas de los cursos y abre las ventanas de contacto e información sobre cookies. También respeta la preferencia del usuario de reducir movimiento.
+
+[Mostrar el ejercicio de programación por bloques]
+
+La página incluye un pequeño ejercicio de programación por bloques. El visitante puede añadir instrucciones para mover un robot por un tablero, ejecutarlas y reiniciar el recorrido. Toda esa lógica sucede en el navegador: el ejercicio no envía los movimientos ni los datos del visitante a un servidor.
+
+[Volver a la portada y mover el robot 3D]
+
+Uno de los elementos principales de la portada es el visor del robot en tres dimensiones. Su código está en robot-viewer.js y utiliza PlayCanvas Engine con WebGL2. El robot aparece dentro de un canvas, que es el espacio donde el navegador dibuja la escena 3D.
+
+El visor intenta cargar primero robot-fast.glb, una versión comprimida del modelo para reducir la descarga. Si esa carga falla, prueba el archivo robot.glb original. Mientras el modelo se prepara, la página muestra una imagen de respaldo y un indicador de progreso. Si el navegador no puede mostrar la escena 3D, la imagen de respaldo permanece visible.
+
+La escena utiliza materiales PBR, reflejos de un entorno de estudio e iluminación suave desde varias direcciones. Se puede girar el robot arrastrándolo con el dedo o el ratón, usar los botones de giro y pausar su movimiento. El visor se adapta al tamaño de pantalla y utiliza la resolución real del dispositivo. Para ahorrar trabajo, deja de solicitar nuevos cuadros cuando no está visible.
+
+[Mostrar la sección de contacto]
+
+La ventana de contacto ofrece enlaces para llamar o escribir directamente a la academia. Esta copia de la página no recibe formularios de inscripción ni almacena solicitudes. Los enlaces externos llevan a la información o a las fichas de cursos disponibles.
+
+[Mostrar las carpetas del proyecto en el editor]
+
+En resumen, index.html organiza el contenido; styles.css le da diseño y adaptación a móviles; script.js controla las interacciones; robot-viewer.js maneja la escena 3D; assets guarda imágenes y fuentes; model guarda el robot; y vendor contiene PlayCanvas y el decodificador Draco necesarios para mostrarlo.
+
+Para abrir el proyecto localmente se sirve la carpeta por HTTP, por ejemplo con python -m http.server 5500. Después se visita la dirección local desde el navegador. Esto es necesario para que el módulo 3D y el archivo del modelo se carguen correctamente.
+
+[Terminar en la portada]
+
+Así, la página combina información sobre STEAM Academy, navegación adaptable, un ejercicio interactivo y un robot 3D, usando archivos web que el navegador puede cargar directamente.
+
+NOTA PARA LA GRABACIÓN
+Las frases entre corchetes indican qué mostrar en pantalla y no se leen en voz alta. Puedes hacer pausas breves entre secciones para que el video se sienta natural.

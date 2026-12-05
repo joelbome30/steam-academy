@@ -449,7 +449,7 @@ em {
 }
 .course-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   border-bottom: 1px solid #2223214a;
 }
 .course-tabs button {
@@ -529,7 +529,8 @@ em {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }
 .course-explorer.is-interactive .course-content h3 {
   grid-column: 2;
@@ -550,11 +551,16 @@ em {
   grid-row: 4;
   width: fit-content;
   display: inline-flex;
-  gap: 24px;
+  align-items: center;
+  gap: 20px;
   align-self: end;
-  padding-block: 14px 5px;
-  border-bottom: 1px solid #ffffff65;
+  padding: 13px 16px;
+  background: var(--accent);
+  color: #fff;
   font-size: 14px;
+}
+.course-explorer.is-interactive .course-content>a:hover {
+  background: #0c5cdb;
 }
 .course-card[role="tabpanel"]:focus-visible {
   outline: 2px solid var(--accent-light);
@@ -1168,6 +1174,19 @@ em {
 .experience-section h2 span {
   color: #bfc0b9;
 }
+.experience-map {
+  min-width: 0;
+  height: clamp(320px, 38vw, 460px);
+  overflow: hidden;
+  border: 1px solid #ffffff24;
+  border-radius: 3px;
+}
+.experience-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 .experience-info>p {
   max-width: 49ch;
   color: #d0d1cb;
@@ -1708,6 +1727,9 @@ footer {
   }
   .experience-section h2 {
     font-size: clamp(46px, 14vw, 70px);
+  }
+  .experience-map {
+    height: 340px;
   }
   .footer-top {
     grid-template-columns: 1fr 44px;
