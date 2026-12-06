@@ -111,9 +111,9 @@
     });
     if (changed && explorer.classList.contains('is-interactive')) {
       courseAnimation = animateUI(coursePanels[index], [
-        { opacity: 0, transform: 'translateY(8px)' },
+        { opacity: 0, transform: 'translateY(16px) scale(.985)' },
         { opacity: 1, transform: 'none' }
-      ], 220);
+      ], 420);
     }
     if (moveFocus) courseTabs[index].focus();
   }
@@ -368,7 +368,7 @@
   const robotLoading = document.querySelector('.robot-progress');
   robotLoading.hidden = false;
   robotStatus.textContent = 'Cargando el modelo 3D del robot.';
-  import('./robot-viewer.js?v=31').then(({ createRobotViewer }) => createRobotViewer()).then(() => {
+  import('./robot-viewer.js?v=32').then(({ createRobotViewer }) => createRobotViewer()).then(() => {
     robotStatus.textContent = 'Robot de ruedas con sensores y circuitos. Puede explorarlo con los botones de giro o arrastrándolo.';
   }).catch(() => {
     robotLoading.hidden = true;

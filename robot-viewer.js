@@ -9,6 +9,11 @@ export async function createRobotViewer() {
   const progressText = host.querySelector('.robot-progress-text');
   const pauseButton = document.querySelector('#robot-pause');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobileViewport = matchMedia('(max-width: 800px)');
+  const renderPixelRatio = () => {
+    const ratio = window.devicePixelRatio || 1;
+    return mobileViewport.matches ? Math.min(ratio, 1.5) : ratio;
+  };
   canvas.style.touchAction = 'none';
 
   const device = await pc.createGraphicsDevice(canvas, {
@@ -18,7 +23,7 @@ export async function createRobotViewer() {
     alpha: true,
     powerPreference: 'low-power'
   });
-  device.maxPixelRatio = window.devicePixelRatio || 1;
+  device.maxPixelRatio = renderPixelRatio();
   const options = new pc.AppOptions();
   options.graphicsDevice = device;
   options.componentSystems = [pc.RenderComponentSystem, pc.CameraComponentSystem, pc.LightComponentSystem];
@@ -206,8 +211,8 @@ export async function createRobotViewer() {
     const blend = motionEnabled() ? 1 - Math.exp(-dt * 9) : 1;
     drag.smoothYaw += (drag.yaw - drag.smoothYaw) * blend;
     drag.smoothPitch += (drag.pitch - drag.smoothPitch) * blend;
-    robot.setLocalPosition(0, Math.sin(t * 0.65) * 0.035, 0);
-    robot.setLocalEulerAngles(0, Math.sin(t * 0.24) * 0.10 * 180 / Math.PI, 0);
+    robot.setLocalPosition(0, Math.sin(t * 0.7) * 0.055, 0);
+    robot.setLocalEulerAngles(0, Math.sin(t * 0.34) * 0.17 * 180 / Math.PI, 0);
     const elevation = baseElevation + drag.smoothPitch;
     const horizontal = orbitRadius * Math.cos(elevation);
     camera.setPosition(
@@ -235,7 +240,7 @@ export async function createRobotViewer() {
     const width = host.clientWidth;
     const height = Math.max(1, host.clientHeight - 48);
     if (!width || !height) return;
-    device.maxPixelRatio = window.devicePixelRatio || 1;
+    device.maxPixelRatio = renderPixelRatio();
     app.resizeCanvas(width, height);
     camera.camera.aspectRatio = width / height;
     const horizontal = Math.max(4.9, 5.7 / (width / height));
