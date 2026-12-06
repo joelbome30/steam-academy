@@ -45,7 +45,6 @@ html {
 }
 body {
   margin: 0;
-  min-width: 320px;
 }
 a {
   color: inherit;
@@ -237,20 +236,6 @@ em {
   background-image: linear-gradient(#ffffff07 1px, transparent 1px), linear-gradient(90deg, #ffffff07 1px, transparent 1px);
   background-size: 36px 36px;
   border: 1px solid #ffffff1a;
-}
-.sonar-wave {
-  position: absolute;
-  left: 29%;
-  top: 48%;
-  z-index: 1;
-  pointer-events: none;
-}
-.sonar-wave {
-  width: clamp(90px, 13vw, 170px);
-  aspect-ratio: 1;
-  border: 1px solid #91baff55;
-  border-radius: 50%;
-  opacity: 0;
 }
 .hero-visual::before {
   content: '';
@@ -1464,11 +1449,6 @@ footer {
     transform-origin: left center;
     pointer-events: none;
   }
-  .sonar-wave {
-    animation: sonar-sweep 3.6s linear infinite;
-  }
-  .sonar-wave--two { animation-delay: -1.2s; }
-  .sonar-wave--three { animation-delay: -2.4s; }
   .hero-copy .eyebrow,
   .hero-intro {
     animation: hero-enter var(--t-reveal) var(--ease-out) both;
@@ -1516,10 +1496,6 @@ footer {
   from { clip-path: inset(0 0 100% 0); }
   to { clip-path: inset(0); }
 }
-@keyframes sonar-sweep {
-  0% { opacity: .3; transform: translate(-50%, -50%) scale(.28); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.15); }
-}
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     body::before {
@@ -1559,7 +1535,6 @@ footer {
   .robot-sprite, .robot-sprite svg {
     transition: none !important;
   }
-  .sonar-wave { display: none !important; }
 }
 
 @media (max-width: 1050px) {
@@ -1593,6 +1568,15 @@ footer {
 @media (max-width: 800px) {
   :root {
     --header-height: 64px;
+  }
+  .header.container {
+    width: 100%;
+  }
+  .header .brand {
+    min-width: 0;
+  }
+  .header .menu-toggle {
+    flex-shrink: 0;
   }
   .brand img {
     width: 148px;
@@ -1853,7 +1837,7 @@ footer {
     padding-inline: 20px;
   }
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto;
     gap: 12px;
     padding-top: 26px;
@@ -1867,6 +1851,7 @@ footer {
     gap: 8px;
     font-size: 10px;
     letter-spacing: 0;
+    flex-wrap: wrap;
   }
   .hero-visual {
     height: clamp(230px, 39svh, 300px);
