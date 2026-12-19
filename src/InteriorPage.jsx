@@ -16,7 +16,7 @@ export function InteriorPage({ rootPath, pagesPath, footerSocialHref, currentBlo
         <a href={`${pagesPath}cursos.html`}>Cursos</a>
         <a href={`${home}#metodologia`}>Sobre STEAM</a>
         <a href={`${pagesPath}blog.html`} aria-current={currentBlog ? 'page' : undefined}>Blog</a>
-        <a href={`${home}#redes-sociales`}>Redes sociales</a>
+        <a href={`${pagesPath}redes-sociales.html`}>Redes sociales</a>
       </SiteHeader>
       <main id="contenido" tabIndex="-1">{children}</main>
       {footerSocialHref && (

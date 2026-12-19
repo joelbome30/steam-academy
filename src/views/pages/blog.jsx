@@ -3,7 +3,7 @@ import { InteriorPage } from '../../InteriorPage.jsx';
 
 export default function Page() {
   return (
-    <InteriorPage rootPath="../" pagesPath="../pages/" footerSocialHref="../index.html#redes-sociales">
+    <InteriorPage rootPath="../" pagesPath="../pages/" footerSocialHref="../pages/redes-sociales.html">
       <section className="inner-hero container">
         <p className="eyebrow">Archivo del blog oficial</p>
         <h1>Blog <span className="soft">STEAM.</span></h1>
