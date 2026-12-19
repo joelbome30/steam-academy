@@ -1,7 +1,7 @@
 import * as pc from './vendor/playcanvas.min.mjs';
 
 // The page owns the canvas and controls; this module owns only its 3D scene.
-export async function createRobotViewer() {
+export async function createRobotViewer({ signal } = {}) {
   const host = document.querySelector('#robot-scene');
   const canvas = document.querySelector('#robot-canvas');
   const loading = host.querySelector('.robot-progress');
@@ -23,6 +23,10 @@ export async function createRobotViewer() {
     alpha: true,
     powerPreference: 'low-power'
   });
+  if (signal?.aborted) {
+    device.destroy();
+    signal.throwIfAborted();
+  }
   device.maxPixelRatio = renderPixelRatio();
   const options = new pc.AppOptions();
   options.graphicsDevice = device;
@@ -118,7 +122,7 @@ export async function createRobotViewer() {
   async function loadModel(url) {
     // XHR progress keeps the existing loading UI working. The ArrayBuffer is passed
     // to PlayCanvas as a local object URL, with the GLB container parser intact.
-    const response = await fetch(url);
+    const response = await fetch(url, { signal });
     if (!response.ok) throw new Error(`HTTP ${response.status}: ${url}`);
     const size = Number(response.headers.get('content-length')) || 0;
     const reader = response.body?.getReader();
@@ -156,10 +160,12 @@ export async function createRobotViewer() {
     try {
       asset = await loadModel('./model/robot-fast.glb');
     } catch (error) {
+      signal?.throwIfAborted();
       console.warn('El robot comprimido falló; cargando el GLB original.', error);
       setProgress(0);
       asset = await loadModel('./model/robot.glb');
     }
+    signal?.throwIfAborted();
     const model = asset.resource.instantiateRenderEntity();
     const materials = new Set();
     model.forEach(node => {
@@ -187,7 +193,7 @@ export async function createRobotViewer() {
     loading.hidden = true;
     host.classList.add('scene-ready');
   } catch (error) {
-    loading.hidden = true;
+    if (!signal?.aborted) loading.hidden = true;
     app.destroy();
     throw error;
   }
@@ -289,7 +295,7 @@ export async function createRobotViewer() {
     drag.lastX = event.clientX;
     drag.lastY = event.clientY;
     canvas.setPointerCapture?.(event.pointerId);
-  });
+  }, { signal });
   canvas.addEventListener('pointermove', event => {
     if (!drag.active || event.pointerId !== drag.pointerId) return;
     const dx = Math.max(-80, Math.min(80, event.clientX - drag.lastX));
@@ -300,7 +306,7 @@ export async function createRobotViewer() {
     drag.lastY = event.clientY;
     if (!motionEnabled()) requestFrame();
     if (event.pointerType !== 'touch') event.preventDefault();
-  }, { passive: false });
+  }, { passive: false, signal });
   const stopDrag = event => {
     if (event.pointerId !== drag.pointerId) return;
     // Stop at the displayed pose instead of finishing a queued turn on release.
@@ -309,36 +315,45 @@ export async function createRobotViewer() {
     drag.active = false;
     drag.pointerId = null;
   };
-  canvas.addEventListener('pointerup', stopDrag);
-  canvas.addEventListener('pointercancel', stopDrag);
-  canvas.addEventListener('lostpointercapture', stopDrag);
-  pauseButton.addEventListener('click', () => { paused = !paused; updateState(); });
+  canvas.addEventListener('pointerup', stopDrag, { signal });
+  canvas.addEventListener('pointercancel', stopDrag, { signal });
+  canvas.addEventListener('lostpointercapture', stopDrag, { signal });
+  pauseButton.addEventListener('click', () => { paused = !paused; updateState(); }, { signal });
   for (const [selector, direction] of [['#robot-left', -1], ['#robot-right', 1]]) {
     document.querySelector(selector).addEventListener('click', () => {
       drag.yaw += direction * Math.PI / 8;
       requestFrame();
-    });
+    }, { signal });
   }
-  window.addEventListener('resize', resize);
-  window.addEventListener('orientationchange', resize);
-  new ResizeObserver(resize).observe(host);
-  new IntersectionObserver(entries => {
+  window.addEventListener('resize', resize, { signal });
+  window.addEventListener('orientationchange', resize, { signal });
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(host);
+  const visibilityObserver = new IntersectionObserver(entries => {
     visible = entries.some(entry => entry.isIntersecting);
     updateState();
-  }, { rootMargin: '200px', threshold: 0.01 }).observe(host);
-  reduced.addEventListener('change', updateState);
-  document.addEventListener('visibilitychange', updateState);
+  }, { rootMargin: '200px', threshold: 0.01 });
+  visibilityObserver.observe(host);
+  reduced.addEventListener('change', updateState, { signal });
+  document.addEventListener('visibilitychange', updateState, { signal });
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     lost = true;
     host.classList.remove('scene-ready');
-  });
+  }, { signal });
   canvas.addEventListener('webglcontextrestored', () => {
     lost = false;
     host.classList.add('scene-ready');
     resize();
-  });
+  }, { signal });
   resize();
+  signal?.addEventListener('abort', () => {
+    resizeObserver.disconnect();
+    visibilityObserver.disconnect();
+    host.classList.remove('scene-ready');
+    delete window.__robotBenchmark;
+    app.destroy();
+  }, { once: true });
   app.start();
   updateState();
 }
